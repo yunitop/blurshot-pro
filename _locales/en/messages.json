@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "BlurShot Pro — Auto Blur & Screenshots"
+  },
+  "extDesc": {
+    "message": "Instantly blur emails, phone numbers, card numbers and API keys on any page, then capture and decorate clean screenshots."
+  },
+  "actionTitle": {
+    "message": "BlurShot Pro — Auto blur & capture"
+  },
+  "commandDesc": {
+    "message": "Open BlurShot Pro popup"
+  }
+}

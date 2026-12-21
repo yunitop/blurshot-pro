@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "BlurShot Pro — 自動モザイク＆スクリーンショット"
+  },
+  "extDesc": {
+    "message": "メール・電話番号・カード番号・APIキーをページ上で自動ぼかし。きれいな背景フレームでスクリーンショットを撮影。"
+  },
+  "actionTitle": {
+    "message": "BlurShot Pro — 自動ぼかし＆キャプチャ"
+  },
+  "commandDesc": {
+    "message": "BlurShot Pro のポップアップを開く"
+  }
+}

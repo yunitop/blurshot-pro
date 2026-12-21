@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlurShot Pro — Editor</title>
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <div class="ed-app">
+    <header class="ed-top">
+      <div class="ed-brand">
+        <span class="logo">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="bslg" x1="0" y1="0" x2="24" y2="24">
+                <stop stop-color="#6366F1"/><stop offset="1" stop-color="#EC4899"/>
+              </linearGradient>
+            </defs>
+            <rect width="24" height="24" rx="7" fill="url(#bslg)"/>
+            <rect x="5" y="6" width="9" height="2.4" rx="1.2" fill="white" opacity=".95"/>
+            <rect x="5" y="10.5" width="6" height="2.4" rx="1.2" fill="white" opacity=".65"/>
+            <g fill="white" opacity=".95">
+              <rect x="13" y="13" width="3" height="3"/><rect x="16" y="13" width="3" height="3" opacity=".7"/>
+              <rect x="13" y="16" width="3" height="3" opacity=".7"/><rect x="16" y="16" width="3" height="3"/>
+            </g>
+          </svg>
+        </span>
+        <div class="ed-brand-text">
+          <div class="ed-title" data-i18n="edTitle"></div>
+          <div class="ed-sub" data-i18n="edSubtitle"></div>
+        </div>
+      </div>
+      <div class="ed-top-right">
+        <span id="proBadge" class="badge">FREE</span>
+        <label class="lang-wrap">
+          <span class="sr-only" data-i18n="langLabel"></span>
+          <select id="lang" class="lang" aria-label="Language"></select>
+        </label>
+      </div>
+    </header>
+
+    <div class="ed-body">
+      <main class="stage" id="stage">
+        <div id="emptyState" class="empty" hidden>
+          <div class="empty-ico">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2.5" y="4.5" width="19" height="15" rx="3" stroke="#a5b4fc" stroke-width="1.6"/>
+              <circle cx="8.5" cy="9.5" r="1.8" fill="#c7d2fe"/>
+              <path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" stroke="#a5b4fc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="empty-title" data-i18n="edEmptyTitle"></div>
+          <div class="empty-desc" data-i18n="edEmptyDesc"></div>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap" hidden>
+          <canvas id="preview"></canvas>
+        </div>
+        <div class="stage-meta" id="stageMeta" hidden>
+          <span id="sizeLabel" class="size-chip"></span>
+          <span class="meta-hint" data-i18n="edCaptureHint"></span>
+        </div>
+      </main>
+
+      <aside class="panel">
+        <section class="pcard">
+          <h2 data-i18n="edFrameHeading"></h2>
+          <div class="frames" id="frames"></div>
+        </section>
+
+        <section class="pcard">
+          <h2 data-i18n="edLayoutHeading"></h2>
+          <div class="ctl">
+            <label for="padding" data-i18n="edPadding"></label>
+            <input type="range" id="padding" min="24" max="180" step="4" value="96">
+            <output id="paddingOut">96</output>
+          </div>
+          <div class="ctl">
+            <label for="radius" data-i18n="edRadius"></label>
+            <input type="range" id="radius" min="0" max="64" step="1" value="18">
+            <output id="radiusOut">18</output>
+          </div>
+          <label class="switch-row">
+            <input type="checkbox" id="shadow" checked>
+            <span data-i18n="edShadow"></span>
+          </label>
+        </section>
+
+        <section class="pcard">
+          <h2 data-i18n="edMarksHeading"></h2>
+          <div class="tools" id="tools">
+            <button type="button" data-tool="none" data-i18n="edToolSelect"></button>
+            <button type="button" data-tool="mosaic" data-i18n="edToolMosaic"></button>
+            <button type="button" data-tool="highlight" data-i18n="edToolHighlight"></button>
+          </div>
+          <div class="hint" id="toolHint"></div>
+          <div class="row gap">
+            <button type="button" id="undoBtn" class="btn" data-i18n="edUndo"></button>
+            <button type="button" id="clearBtn" class="btn" data-i18n="edClear"></button>
+          </div>
+          <div class="muted small" id="marksCount"></div>
+        </section>
+
+        <section class="pcard">
+          <h2 data-i18n="edExportHeading"></h2>
+          <label class="switch-row" id="highResRow">
+            <input type="checkbox" id="highRes">
+            <span id="highResLabel"></span>
+            <span class="lock" id="highResLock" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+          </label>
+          <div class="note" id="watermarkNote"></div>
+          <button type="button" id="copyBtn" class="btn-copy" data-i18n="edCopy"></button>
+          <button type="button" id="downloadBtn" class="btn-download" data-i18n="edDownload"></button>
+        </section>
+
+        <section class="pcard pro">
+          <h2 data-i18n="edLicenseHeading"></h2>
+          <div id="edProActive" hidden>
+            <div class="pro-status"><span class="dot-on"></span><span data-i18n="popProActive"></span></div>
+            <code id="edKeyMasked" class="pro-key"></code>
+            <button type="button" id="edLicenseRemove" class="btn-link" data-i18n="popLicenseOff"></button>
+          </div>
+          <div id="edProInactive">
+            <div class="row gap">
+              <input id="edLicenseInput" type="text" data-i18n-placeholder="popLicensePlaceholder" autocomplete="off" spellcheck="false">
+              <button type="button" id="edLicenseBtn" class="btn small primary" data-i18n="popLicenseBtn"></button>
+            </div>
+            <a id="edGetPro" class="btn-link" target="_blank" rel="noopener" data-i18n="popGetPro"></a>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <div id="toast" class="toast-ed" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="../src/lib/i18n.js"></script>
+  <script src="../src/lib/pro.js"></script>
+  <script src="../src/lib/frames.js"></script>
+  <script src="../src/lib/editor-core.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

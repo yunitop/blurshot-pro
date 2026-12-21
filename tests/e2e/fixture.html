@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Acme Admin — Customer Dashboard (BlurShot e2e fixture)</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 58px; padding: 0 28px;
+      background: linear-gradient(135deg, #312e81, #4f46e5 55%, #7c3aed);
+      color: #fff;
+    }
+    .topbar .brand { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+    .topbar .brand .mark { display: inline-flex; width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,0.2); align-items: center; justify-content: center; font-size: 15px; }
+    .topbar .user { font-size: 13px; background: rgba(255,255,255,0.16); padding: 5px 12px; border-radius: 999px; }
+    .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; padding: 20px 28px 8px; }
+    .card { background: #fff; border-radius: 14px; padding: 16px 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.06); border: 1px solid #e2e8f0; }
+    .card h2 { margin: 0 0 10px; font-size: 15px; color: #334155; letter-spacing: 0.01em; text-transform: uppercase; font-size: 12px; }
+    .card p { margin: 5px 0; font-size: 14px; }
+    .muted { color: #64748b; }
+    .kv { display: grid; grid-template-columns: 128px 1fr; row-gap: 6px; column-gap: 8px; }
+    .kv .k { color: #64748b; font-size: 13px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; background: #f1f5f9; padding: 1px 5px; border-radius: 5px; }
+    a { color: #4338ca; }
+    .badge { display: inline-block; background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+    .secret-note { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #fef2f2; border: 1px dashed #fca5a5; color: #7f1d1d; font-weight: 600; }
+    .search-row { display: flex; gap: 12px; margin-top: 12px; }
+    .search-row label { flex: 1; font-size: 12px; color: #64748b; display: flex; flex-direction: column; gap: 4px; }
+    .search-row input { height: 32px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0 9px; font-size: 13px; color: #0f172a; background: #f8fafc; }
+    .table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 13.5px; }
+    .table th, .table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #eef2f7; }
+    .table th { color: #64748b; font-size: 12px; font-weight: 600; }
+    .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .pill.ok { background: #dcfce7; color: #166534; }
+    .pill.wait { background: #e0e7ff; color: #3730a3; }
+    .foot { text-align: center; padding: 10px 0 4px; color: #64748b; font-size: 12.5px; }
+    .toast-demo { position: fixed; left: 28px; bottom: 14px; background: #0f172a; color: #fff; padding: 7px 12px; border-radius: 9px; font-size: 12px; opacity: 0.92; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark">A</span>Acme Admin <span class="muted" style="color:rgba(255,255,255,.7);font-weight:500;font-size:13px">/ Customer dashboard</span></div>
+    <div class="user">Signed in as <span id="email-header">jane.doe@acme-vietnam.com</span></div>
+  </header>
+
+  <div class="wrap">
+    <section class="card" id="profile">
+      <h2>Customer profile</h2>
+      <div class="kv">
+        <span class="k">Name</span><span>Jane Doe <span class="badge">VIP</span></span>
+        <span class="k">Email</span><span><a id="email" href="#">jane.doe@acme-vietnam.com</a></span>
+        <span class="k">Phone (KR)</span><span id="phone-kr">+82 10-1234-5678</span>
+        <span class="k">Phone (VN)</span><span id="phone-vn">091 234 5678</span>
+        <span class="k">Card on file</span><span id="card">4242 4242 4242 4242</span>
+        <span class="k">Bank account</span><span id="account">110-123-456789</span>
+        <span class="k">Server IP</span><span id="ip">192.168.0.42</span>
+        <span class="k">API key</span><span><code id="apikey">sk-proj-abcdefghijklmnopqrstuvwxyz123456</code></span>
+        <span class="k">Monthly revenue</span><span id="amount">₩1,234,000</span>
+      </div>
+    </section>
+
+    <section class="card" id="billing">
+      <h2>Recent invoices</h2>
+      <table class="table">
+        <tr><th>Invoice</th><th>Status</th><th>Amount</th></tr>
+        <tr><td>INV-2026-0121</td><td><span class="pill ok">Paid</span></td><td>$1,250.00</td></tr>
+        <tr><td>INV-2026-0122</td><td><span class="pill wait">Pending</span></td><td>$340.50</td></tr>
+        <tr><td>INV-2026-0123</td><td><span class="pill ok">Paid</span></td><td>$2,100.00</td></tr>
+      </table>
+      <p class="muted" style="margin-top:10px">Plan: Business · Renews 2027-01-15</p>
+    </section>
+
+    <section class="card" id="notes">
+      <h2>Internal notes</h2>
+      <div class="secret-note" id="secret-note">Confidential roadmap: Project Phoenix launch in March 2026.</div>
+      <p id="clean">Quarterly revenue grew steadily across all regions with no major incidents.</p>
+      <div class="search-row">
+        <label>Quick search <input id="search" type="text" value="invoice settings"></label>
+        <label>Notification email <input id="notify-email" type="text" value="billing-alerts@acme-vietnam.com"></label>
+      </div>
+    </section>
+
+    <section class="card" id="activity">
+      <h2>Activity log</h2>
+      <p><span class="muted">10:42</span> — Customer viewed the <strong>Billing</strong> page.</p>
+      <p><span class="muted">10:39</span> — Webhook delivered to <code>https://hooks.acme-vn.com/events</code></p>
+      <p><span class="muted">10:31</span> — Subscription upgraded to <strong>Business</strong>.</p>
+      <p><span class="muted">09:58</span> — Support ticket #4821 resolved.</p>
+    </section>
+  </div>
+
+  <footer class="foot">Questions? Contact the support desk at <a id="email-footer" href="#">support@acme-vn.com</a> — built for the BlurShot Pro e2e test.</footer>
+  <div class="toast-demo">Demo page · BlurShot Pro automated test fixture</div>
+</body>
+</html>

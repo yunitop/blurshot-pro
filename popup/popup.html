@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlurShot Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <div class="brand">
+        <span class="logo">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="bslg" x1="0" y1="0" x2="24" y2="24">
+                <stop stop-color="#6366F1"/><stop offset="1" stop-color="#EC4899"/>
+              </linearGradient>
+            </defs>
+            <rect width="24" height="24" rx="7" fill="url(#bslg)"/>
+            <rect x="5" y="6" width="9" height="2.4" rx="1.2" fill="white" opacity=".95"/>
+            <rect x="5" y="10.5" width="6" height="2.4" rx="1.2" fill="white" opacity=".65"/>
+            <g fill="white" opacity=".95">
+              <rect x="13" y="13" width="3" height="3"/><rect x="16" y="13" width="3" height="3" opacity=".7"/>
+              <rect x="13" y="16" width="3" height="3" opacity=".7"/><rect x="16" y="16" width="3" height="3"/>
+            </g>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <div class="name">BlurShot Pro</div>
+          <div class="tagline" data-i18n="tagline"></div>
+        </div>
+      </div>
+      <label class="lang-wrap">
+        <span class="sr-only" data-i18n="langLabel"></span>
+        <select id="lang" class="lang" aria-label="Language"></select>
+      </label>
+    </header>
+
+    <main class="main">
+      <section class="card hero" id="heroCard">
+        <div class="h1" data-i18n="popHeading"></div>
+        <p class="desc" data-i18n="popAutoDesc"></p>
+        <button type="button" id="autoToggle" class="btn-auto" aria-pressed="false">
+          <span class="btn-auto-main">
+            <span class="ico" id="autoIco"></span>
+            <span id="autoToggleTxt" class="btn-auto-txt"></span>
+          </span>
+          <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+        </button>
+        <div id="statusLine" class="status"><span class="status-dot"></span><span id="statusText"></span></div>
+      </section>
+
+      <section class="card">
+        <div class="label" data-i18n="popOptionsLabel"></div>
+        <div class="chips" id="typeChips">
+          <label class="chip"><input type="checkbox" data-type="email"><span data-i18n="type_email"></span></label>
+          <label class="chip"><input type="checkbox" data-type="phone"><span data-i18n="type_phone"></span></label>
+          <label class="chip"><input type="checkbox" data-type="card"><span data-i18n="type_card"></span></label>
+          <label class="chip"><input type="checkbox" data-type="account"><span data-i18n="type_account"></span></label>
+          <label class="chip"><input type="checkbox" data-type="ip"><span data-i18n="type_ip"></span></label>
+          <label class="chip"><input type="checkbox" data-type="apiKey"><span data-i18n="type_apiKey"></span></label>
+          <label class="chip"><input type="checkbox" data-type="amount"><span data-i18n="type_amount"></span></label>
+        </div>
+        <div class="row spread style-row">
+          <span class="label" data-i18n="popStyleLabel"></span>
+          <select id="blurStyle" class="select">
+            <option value="blur" data-i18n="styleBlur"></option>
+            <option value="mosaic" data-i18n="styleMosaic"></option>
+          </select>
+        </div>
+      </section>
+
+      <section class="card actions">
+        <button type="button" id="pickBtn" class="btn-ghost">
+          <span class="ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="6.5" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+            </svg>
+          </span>
+          <span id="pickBtnTxt" data-i18n="popPick"></span>
+        </button>
+        <div id="pickHint" class="hint" data-i18n="popPickHint" hidden></div>
+        <button type="button" id="captureBtn" class="btn-capture">
+          <span class="ico">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.4-2h4.8l1.4 2h1.7A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="12" cy="12.5" r="3.2" stroke="currentColor" stroke-width="2"/>
+            </svg>
+          </span>
+          <span class="capture-text">
+            <strong data-i18n="popCapture"></strong>
+            <span data-i18n="popCaptureDesc"></span>
+          </span>
+        </button>
+      </section>
+
+      <section class="card">
+        <div class="row spread">
+          <span class="label" data-i18n="popCustomLabel"></span>
+          <span class="badge pro">PRO</span>
+        </div>
+        <div id="customLocked" class="lock-note">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="currentColor" stroke-width="2"/></svg>
+          <span data-i18n="popCustomLocked"></span>
+        </div>
+        <div id="customArea" hidden>
+          <div id="customList" class="tags"></div>
+          <div id="customEmpty" class="muted small" data-i18n="popCustomEmpty"></div>
+          <div class="row gap custom-form">
+            <input id="customInput" type="text" maxlength="200" data-i18n-placeholder="popCustomPlaceholder" autocomplete="off" spellcheck="false">
+            <button type="button" id="customAdd" class="btn-small primary" data-i18n="popCustomAdd"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card pro-card">
+        <div class="row spread">
+          <div class="pro-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 15.4 6.8 18.5 8.2 12.6 3.6 8.6l6-.5L12 2.5Z" fill="#F59E0B"/></svg>
+            <span data-i18n="popProTitle"></span>
+          </div>
+          <span id="proBadge" class="badge">FREE</span>
+        </div>
+        <div class="muted small" data-i18n="popProPerks"></div>
+        <div id="proActiveBox" hidden>
+          <div class="pro-status"><span class="status-dot on"></span><span data-i18n="popProActive"></span></div>
+          <code id="proKeyMasked" class="pro-key"></code>
+          <button type="button" id="licenseRemove" class="btn-link" data-i18n="popLicenseOff"></button>
+        </div>
+        <div id="proInactiveBox">
+          <div class="row gap license-form">
+            <input id="licenseInput" type="text" data-i18n-placeholder="popLicensePlaceholder" autocomplete="off" spellcheck="false">
+            <button type="button" id="licenseBtn" class="btn-small primary" data-i18n="popLicenseBtn"></button>
+          </div>
+          <a id="getProLink" class="btn-link" target="_blank" rel="noopener" data-i18n="popGetPro"></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <a id="privacyLink" target="_blank" rel="noopener" data-i18n="popPrivacy"></a>
+      <span class="sep">·</span>
+      <span data-i18n="popLocal"></span>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="../src/lib/i18n.js"></script>
+  <script src="../src/lib/pro.js"></script>
+  <script src="../src/lib/detect.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

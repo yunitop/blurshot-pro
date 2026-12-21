@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "BlurShot Pro — 자동 모자이크 & 스크린샷"
+  },
+  "extDesc": {
+    "message": "이메일·전화번호·카드번호·API 키를 페이지에서 자동으로 가리고, 예쁜 배경 프레임으로 스크린샷을 캡처하세요."
+  },
+  "actionTitle": {
+    "message": "BlurShot Pro — 자동 가리기 & 캡처"
+  },
+  "commandDesc": {
+    "message": "BlurShot Pro 팝업 열기"
+  }
+}

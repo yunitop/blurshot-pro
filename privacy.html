@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlurShot Pro — Privacy Policy</title>
+  <style>
+    :root { --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --indigo:#4f46e5; --bg:#f5f6fb; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Noto Sans JP", "PingFang TC", "Microsoft YaHei", sans-serif; line-height:1.65; font-size:15px; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display:flex; align-items:center; gap:12px; margin-bottom: 18px; }
+    header img { width: 46px; height: 46px; border-radius: 12px; }
+    h1 { font-size: 24px; margin: 0; letter-spacing: -0.02em; }
+    .updated { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .summary { background: linear-gradient(135deg, #4f46e5, #7c3aed 55%, #ec4899); color:#fff; border-radius: 16px; padding: 18px 20px; font-weight: 600; margin: 18px 0 24px; }
+    nav { display:flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    nav a { text-decoration:none; color:#4338ca; background:#eef2ff; border:1px solid #c7d2fe; border-radius:999px; padding: 4px 12px; font-size: 13px; font-weight: 700; }
+    section { background:#fff; border:1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin-bottom: 16px; }
+    h2 { font-size: 18px; margin: 0 0 10px; }
+    h3 { font-size: 14px; margin: 16px 0 6px; color:#374151; }
+    p { margin: 8px 0; }
+    ul { margin: 8px 0; padding-left: 20px; }
+    li { margin: 4px 0; }
+    code { background:#f3f4f6; border-radius: 6px; padding: 1px 5px; font-size: 13px; }
+    .note { color: var(--muted); font-size: 13px; }
+    .contact { font-weight: 700; color: var(--indigo); }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: #4b5563; font-size: 13px; }
+    footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 24px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icons/icon128.png" alt="BlurShot Pro">
+    <div>
+      <h1>BlurShot Pro — Privacy Policy</h1>
+      <div class="updated">Effective date: 2026-12-21 · Version 1.0.0</div>
+    </div>
+  </header>
+
+  <div class="summary">
+    BlurShot Pro processes everything 100% on your device. It has no servers, sends no analytics, and never uploads, stores, or sells your screenshots, page content, or personal data.
+  </div>
+
+  <nav aria-label="Languages">
+    <a href="#en">English</a>
+    <a href="#ko">한국어</a>
+    <a href="#vi">Tiếng Việt</a>
+    <a href="#zh_TW">繁體中文</a>
+    <a href="#ja">日本語</a>
+  </nav>
+
+  <section id="en" lang="en">
+    <h2>English</h2>
+    <p><strong>BlurShot Pro</strong> (“the extension”) is a Chrome extension that blurs sensitive information on web pages and helps you capture and decorate screenshots. This policy explains exactly what the extension does with your data.</p>
+
+    <h3>1. What we collect</h3>
+    <p><strong>Nothing.</strong> The extension does not collect, transmit, store on any server, or sell personal information. There are no accounts, no analytics, no advertising SDKs, and no remote code.</p>
+
+    <h3>2. How your data is processed</h3>
+    <ul>
+      <li><strong>Page text and input values</strong> are scanned locally in your browser to find patterns (email addresses, phone numbers, card/account numbers, IP addresses, API keys/tokens, optionally money amounts and your own keywords). The detection happens on your device and the results never leave it.</li>
+      <li><strong>Screenshots</strong> are taken only when you press “Capture &amp; Decorate” or the toolbar “Capture” button. The image is held in <code>chrome.storage.session</code> (in-memory session storage, cleared when the browser closes) so the editor can display it. Images are never uploaded.</li>
+      <li><strong>Export</strong> (Copy image, Download PNG) happens entirely in your browser.</li>
+    </ul>
+
+    <h3>3. What is stored on your device</h3>
+    <table>
+      <tr><th>Item</th><th>Where</th><th>Purpose</th></tr>
+      <tr><td>Detection settings, blur style, custom keywords</td><td><code>chrome.storage.local</code></td><td>Remember your preferences</td></tr>
+      <tr><td>UI language</td><td><code>chrome.storage.local</code></td><td>Remember your language</td></tr>
+      <tr><td>License key (if you activate Pro)</td><td><code>chrome.storage.local</code></td><td>Unlock Pro features offline</td></tr>
+      <tr><td>Latest screenshot for the editor</td><td><code>chrome.storage.session</code></td><td>Show the capture in the editor (session only)</td></tr>
+    </table>
+    <p>You can delete all of this at any time by removing the extension or clearing its data in Chrome.</p>
+
+    <h3>4. Permissions and why they are needed</h3>
+    <ul>
+      <li><code>activeTab</code> — grants temporary access to the page you are viewing only after you click the extension. Used to read on-page text for blurring, to draw blur overlays, and to capture the visible tab.</li>
+      <li><code>scripting</code> — injects the blur detection script and styles into the current tab when you press “Auto Blur” or “Pick elements”.</li>
+      <li><code>storage</code> — saves your settings, language, license key, and the temporary capture.</li>
+    </ul>
+    <p>No host permissions are requested. The extension does not read pages you have not activated it on, does not track your browsing history, and does not inject scripts into every website.</p>
+
+    <h3>5. Network connections</h3>
+    <p>The extension itself makes <strong>no network requests</strong>. License keys are validated offline with a checksum. If you click “Get BlurShot Pro”, your browser opens the Gumroad product page (an external website governed by Gumroad’s own privacy policy).</p>
+
+    <h3>6. Children’s privacy</h3>
+    <p>The extension does not knowingly collect any data from anyone, including children.</p>
+
+    <h3>7. Changes</h3>
+    <p>If this policy changes, the updated version will be published at this page with a new effective date.</p>
+
+    <h3>8. Contact</h3>
+    <p>Questions about privacy: <span class="contact">yunitop@gmail.com</span></p>
+  </section>
+
+  <section id="ko" lang="ko">
+    <h2>한국어</h2>
+    <p><strong>BlurShot Pro</strong>(이하 “확장프로그램”)는 웹페이지의 민감정보를 가리고 스크린샷을 예쁘게 꾸밀 수 있게 도와주는 Chrome 확장프로그램입니다. 이 방침은 확장프로그램이 데이터를 어떻게 다루는지 설명합니다.</p>
+
+    <h3>1. 수집하는 정보</h3>
+    <p><strong>없습니다.</strong> 확장프로그램은 개인정보를 수집·전송·서버 저장·판매하지 않습니다. 계정, 분석 도구, 광고 SDK, 원격 코드가 모두 없습니다.</p>
+
+    <h3>2. 데이터 처리 방식</h3>
+    <ul>
+      <li><strong>페이지 텍스트와 입력값</strong>은 이메일·전화번호·카드/계좌번호·IP·API 키/토큰(선택 시 금액과 사용자 키워드) 패턴을 찾기 위해 <strong>브라우저 안에서만</strong> 검사됩니다. 감지 결과는 기기를 벗어나지 않습니다.</li>
+      <li><strong>스크린샷</strong>은 “캡처 &amp; 꾸미기” 또는 툴바의 “캡처”를 눌렀을 때만 촬영됩니다. 이미지는 에디터 표시를 위해 <code>chrome.storage.session</code>(브라우저를 닫으면 지워지는 세션 저장소)에만 보관되며 외부로 전송되지 않습니다.</li>
+      <li><strong>내보내기</strong>(이미지 복사, PNG 다운로드)는 전부 브라우저 안에서 처리됩니다.</li>
+    </ul>
+
+    <h3>3. 기기에 저장되는 항목</h3>
+    <table>
+      <tr><th>항목</th><th>위치</th><th>목적</th></tr>
+      <tr><td>감지 설정, 가리기 스타일, 커스텀 키워드</td><td><code>chrome.storage.local</code></td><td>설정 유지</td></tr>
+      <tr><td>UI 언어</td><td><code>chrome.storage.local</code></td><td>언어 유지</td></tr>
+      <tr><td>라이선스 키(Pro 활성화 시)</td><td><code>chrome.storage.local</code></td><td>오프라인 Pro 활성화</td></tr>
+      <tr><td>에디터용 최근 캡처</td><td><code>chrome.storage.session</code></td><td>에디터에 표시(세션 한정)</td></tr>
+    </table>
+    <p>확장프로그램을 삭제하거나 Chrome의 확장 데이터를 지우면 위 정보가 모두 삭제됩니다.</p>
+
+    <h3>4. 권한과 사용 이유</h3>
+    <ul>
+      <li><code>activeTab</code> — 확장프로그램 아이콘을 클릭한 뒤에만 현재 페이지에 임시로 접근합니다. 텍스트 감지, 가리기 오버레이 표시, 현재 탭 캡처에 사용합니다.</li>
+      <li><code>scripting</code> — “자동 가리기” 또는 “요소 클릭해서 가리기”를 눌렀을 때 현재 탭에 감지 스크립트와 스타일을 주입합니다.</li>
+      <li><code>storage</code> — 설정, 언어, 라이선스 키, 임시 캡처를 저장합니다.</li>
+    </ul>
+    <p>호스트 권한은 요청하지 않습니다. 확장프로그램을 실행하지 않은 페이지를 읽지 않고, 방문 기록을 추적하지 않으며, 모든 웹사이트에 스크립트를 주입하지 않습니다.</p>
+
+    <h3>5. 네트워크 연결</h3>
+    <p>확장프로그램 자체는 <strong>어떤 네트워크 요청도 보내지 않습니다</strong>. 라이선스 키는 체크섬으로 오프라인 검증합니다. “BlurShot Pro 구매하기”를 누르면 외부 웹사이트인 Gumroad 상품 페이지가 열리며, 해당 사이트에는 Gumroad의 개인정보 방침이 적용됩니다.</p>
+
+    <h3>6. 아동의 개인정보</h3>
+    <p>확장프로그램은 아동을 포함한 누구의 정보도 수집하지 않습니다.</p>
+
+    <h3>7. 방침 변경</h3>
+    <p>방침이 바뀌면 새 시행일과 함께 이 페이지에 게시됩니다.</p>
+
+    <h3>8. 문의</h3>
+    <p>개인정보 관련 문의: <span class="contact">yunitop@gmail.com</span></p>
+  </section>
+
+  <section id="vi" lang="vi">
+    <h2>Tiếng Việt</h2>
+    <p><strong>BlurShot Pro</strong> (“tiện ích”) là tiện ích Chrome giúp làm mờ thông tin nhạy cảm trên trang web và chụp, trang trí ảnh chụp màn hình. Chính sách này giải thích cách tiện ích xử lý dữ liệu của bạn.</p>
+
+    <h3>1. Dữ liệu thu thập</h3>
+    <p><strong>Không có.</strong> Tiện ích không thu thập, truyền, lưu trên máy chủ hay bán thông tin cá nhân. Không có tài khoản, không có công cụ phân tích, không có SDK quảng cáo và không có mã từ xa.</p>
+
+    <h3>2. Cách xử lý dữ liệu</h3>
+    <ul>
+      <li><strong>Văn bản và giá trị nhập trên trang</strong> được quét ngay trong trình duyệt để tìm mẫu (email, số điện thoại, số thẻ/tài khoản, địa chỉ IP, khóa API/token, tùy chọn số tiền và từ khóa của bạn). Kết quả không rời khỏi thiết bị.</li>
+      <li><strong>Ảnh chụp màn hình</strong> chỉ được chụp khi bạn bấm “Chụp &amp; Trang trí” hoặc nút “Chụp” trên thanh công cụ. Ảnh chỉ được giữ trong <code>chrome.storage.session</code> (bộ nhớ phiên, tự xóa khi đóng trình duyệt) để trình chỉnh sửa hiển thị. Ảnh không bao giờ được tải lên.</li>
+      <li><strong>Xuất ảnh</strong> (Sao chép ảnh, Tải PNG) diễn ra hoàn toàn trong trình duyệt.</li>
+    </ul>
+
+    <h3>3. Dữ liệu lưu trên thiết bị</h3>
+    <table>
+      <tr><th>Mục</th><th>Nơi lưu</th><th>Mục đích</th></tr>
+      <tr><td>Cài đặt phát hiện, kiểu làm mờ, từ khóa tùy chỉnh</td><td><code>chrome.storage.local</code></td><td>Ghi nhớ tùy chọn</td></tr>
+      <tr><td>Ngôn ngữ giao diện</td><td><code>chrome.storage.local</code></td><td>Ghi nhớ ngôn ngữ</td></tr>
+      <tr><td>Mã bản quyền (nếu kích hoạt Pro)</td><td><code>chrome.storage.local</code></td><td>Mở khóa Pro ngoại tuyến</td></tr>
+      <tr><td>Ảnh chụp gần nhất cho trình chỉnh sửa</td><td><code>chrome.storage.session</code></td><td>Hiển thị trong trình chỉnh sửa (chỉ phiên)</td></tr>
+    </table>
+    <p>Bạn có thể xóa tất cả bằng cách gỡ tiện ích hoặc xóa dữ liệu của tiện ích trong Chrome.</p>
+
+    <h3>4. Quyền và lý do cần quyền</h3>
+    <ul>
+      <li><code>activeTab</code> — chỉ cấp quyền tạm thời cho trang hiện tại sau khi bạn bấm vào tiện ích. Dùng để đọc văn bản, vẽ lớp làm mờ và chụp tab đang xem.</li>
+      <li><code>scripting</code> — chèn script phát hiện và CSS vào tab hiện tại khi bạn bấm “Tự động làm mờ” hoặc “Chọn phần tử”.</li>
+      <li><code>storage</code> — lưu cài đặt, ngôn ngữ, mã bản quyền và ảnh chụp tạm.</li>
+    </ul>
+    <p>Tiện ích không yêu cầu quyền truy cập trang web (host permissions). Không đọc những trang bạn chưa kích hoạt, không theo dõi lịch sử duyệt web và không chèn script vào mọi trang web.</p>
+
+    <h3>5. Kết nối mạng</h3>
+    <p>Tiện ích <strong>không thực hiện bất kỳ yêu cầu mạng nào</strong>. Mã bản quyền được kiểm tra ngoại tuyến bằng checksum. Khi bạn bấm “Mua BlurShot Pro”, trình duyệt mở trang sản phẩm Gumroad (trang web bên ngoài, áp dụng chính sách riêng của Gumroad).</p>
+
+    <h3>6. Quyền riêng tư của trẻ em</h3>
+    <p>Tiện ích không thu thập dữ liệu của bất kỳ ai, kể cả trẻ em.</p>
+
+    <h3>7. Thay đổi</h3>
+    <p>Nếu chính sách thay đổi, phiên bản mới sẽ được công bố tại trang này với ngày hiệu lực mới.</p>
+
+    <h3>8. Liên hệ</h3>
+    <p>Thắc mắc về quyền riêng tư: <span class="contact">yunitop@gmail.com</span></p>
+  </section>
+
+  <section id="zh_TW" lang="zh-Hant">
+    <h2>繁體中文</h2>
+    <p><strong>BlurShot Pro</strong>（「本擴充功能」）是一款 Chrome 擴充功能，可在網頁上遮蓋敏感資訊，並協助擷取與裝飾截圖。本政策說明本擴充功能如何處理你的資料。</p>
+
+    <h3>1. 我們收集的資訊</h3>
+    <p><strong>完全不收集。</strong>本擴充功能不會收集、傳送、儲存在任何伺服器上或出售個人資訊。沒有帳號、沒有分析工具、沒有廣告 SDK，也沒有遠端程式碼。</p>
+
+    <h3>2. 資料處理方式</h3>
+    <ul>
+      <li><strong>頁面文字與輸入值</strong>只會在你的瀏覽器內進行比對（電子郵件、電話號碼、卡號／帳號、IP 位址、API 金鑰／權杖，可選金額與自訂關鍵字）。比對結果不會離開你的裝置。</li>
+      <li><strong>截圖</strong>只在你按下「擷取與裝飾」或工具列「擷取」時才會拍攝。圖片僅保存在 <code>chrome.storage.session</code>（工作階段記憶體，關閉瀏覽器即清除）供編輯器顯示，絕不會上傳。</li>
+      <li><strong>匯出</strong>（複製圖片、下載 PNG）完全在你的瀏覽器內完成。</li>
+    </ul>
+
+    <h3>3. 儲存在你裝置上的項目</h3>
+    <table>
+      <tr><th>項目</th><th>位置</th><th>用途</th></tr>
+      <tr><td>偵測設定、遮蓋樣式、自訂關鍵字</td><td><code>chrome.storage.local</code></td><td>記住你的偏好</td></tr>
+      <tr><td>介面語言</td><td><code>chrome.storage.local</code></td><td>記住語言設定</td></tr>
+      <tr><td>授權碼（啟用 Pro 時）</td><td><code>chrome.storage.local</code></td><td>離線解鎖 Pro</td></tr>
+      <tr><td>編輯器用的最新截圖</td><td><code>chrome.storage.session</code></td><td>在編輯器顯示（僅工作階段）</td></tr>
+    </table>
+    <p>你可以隨時移除本擴充功能或清除其資料來刪除上述所有內容。</p>
+
+    <h3>4. 權限與用途</h3>
+    <ul>
+      <li><code>activeTab</code> — 僅在你點擊本擴充功能後暫時取得目前頁面的存取權，用於讀取頁面文字、顯示遮蓋層及擷取目前分頁。</li>
+      <li><code>scripting</code> — 當你按下「自動遮蓋」或「點選元素遮蓋」時，將偵測程式與樣式注入目前分頁。</li>
+      <li><code>storage</code> — 儲存設定、語言、授權碼與暫存截圖。</li>
+    </ul>
+    <p>本擴充功能不會要求主機權限，不會讀取你未啟用的頁面、不會追蹤瀏覽紀錄，也不會對所有網站注入程式。</p>
+
+    <h3>5. 網路連線</h3>
+    <p>本擴充功能本身<strong>不會發出任何網路請求</strong>。授權碼以雜湊檢查碼離線驗證。當你點擊「購買 BlurShot Pro」時，瀏覽器會開啟 Gumroad 商品頁（外部網站，依 Gumroad 自身的隱私政策處理）。</p>
+
+    <h3>6. 兒童隱私</h3>
+    <p>本擴充功能不會收集任何人的資料，包括兒童。</p>
+
+    <h3>7. 政策變更</h3>
+    <p>若本政策變更，更新版本將公布於本頁並標示新的生效日期。</p>
+
+    <h3>8. 聯絡方式</h3>
+    <p>隱私相關問題：<span class="contact">yunitop@gmail.com</span></p>
+  </section>
+
+  <section id="ja" lang="ja">
+    <h2>日本語</h2>
+    <p><strong>BlurShot Pro</strong>（以下「本拡張機能」）は、Web ページ上の機密情報をぼかし、スクリーンショットの撮影と装飾を支援する Chrome 拡張機能です。本ポリシーでは、本拡張機能によるデータの取り扱いを説明します。</p>
+
+    <h3>1. 収集する情報</h3>
+    <p><strong>ありません。</strong>本拡張機能は個人情報を収集・送信・サーバーへの保存・販売しません。アカウント、分析ツール、広告 SDK、リモートコードは一切ありません。</p>
+
+    <h3>2. データの処理方法</h3>
+    <ul>
+      <li><strong>ページのテキストと入力値</strong>は、メールアドレス・電話番号・カード／口座番号・IP アドレス・API キー／トークン（任意で金額とカスタムキーワード）のパターンを探すために<strong>ブラウザ内だけ</strong>で検査されます。検出結果が端末の外に出ることはありません。</li>
+      <li><strong>スクリーンショット</strong>は「キャプチャ＆装飾」またはツールバーの「キャプチャ」を押したときだけ撮影されます。画像は編集画面に表示するため <code>chrome.storage.session</code>（ブラウザを閉じると消えるセッションストレージ）にのみ保持され、アップロードされることはありません。</li>
+      <li><strong>書き出し</strong>（画像をコピー、PNG をダウンロード）はすべてブラウザ内で完結します。</li>
+    </ul>
+
+    <h3>3. 端末に保存される項目</h3>
+    <table>
+      <tr><th>項目</th><th>保存場所</th><th>目的</th></tr>
+      <tr><td>検出設定・ぼかしスタイル・カスタムキーワード</td><td><code>chrome.storage.local</code></td><td>設定の保持</td></tr>
+      <tr><td>UI の言語</td><td><code>chrome.storage.local</code></td><td>言語設定の保持</td></tr>
+      <tr><td>ライセンスキー（Pro 有効化時）</td><td><code>chrome.storage.local</code></td><td>オフラインで Pro を有効化</td></tr>
+      <tr><td>エディター用の最新キャプチャ</td><td><code>chrome.storage.session</code></td><td>エディターに表示（セッション限り）</td></tr>
+    </table>
+    <p>拡張機能を削除するか Chrome で拡張機能のデータを消去すると、これらはすべて削除されます。</p>
+
+    <h3>4. 権限とその理由</h3>
+    <ul>
+      <li><code>activeTab</code> — 拡張機能のアイコンをクリックした後だけ、表示中のページへ一時的にアクセスします。ページのテキストの検査、ぼかしオーバーレイの表示、表示中タブのキャプチャに使用します。</li>
+      <li><code>scripting</code> — 「自動ぼかし」または「要素をクリックしてぼかす」を押したときに、検出スクリプトとスタイルを現在のタブへ注入します。</li>
+      <li><code>storage</code> — 設定、言語、ライセンスキー、一時キャプチャを保存します。</li>
+    </ul>
+    <p>ホスト権限は要求しません。有効化していないページを読み取らず、閲覧履歴を追跡せず、すべてのサイトにスクリプトを注入することもありません。</p>
+
+    <h3>5. ネットワーク接続</h3>
+    <p>本拡張機能自体は<strong>ネットワークリクエストを一切送信しません</strong>。ライセンスキーはチェックサムでオフライン検証します。「BlurShot Pro を購入」をクリックすると、外部サイトである Gumroad の商品ページが開きます（Gumroad 独自のプライバシーポリシーが適用されます）。</p>
+
+    <h3>6. 子どものプライバシー</h3>
+    <p>本拡張機能は、子どもを含め誰のデータも収集しません。</p>
+
+    <h3>7. ポリシーの変更</h3>
+    <p>ポリシーが変更された場合は、新しい発効日とともにこのページで公開します。</p>
+
+    <h3>8. お問い合わせ</h3>
+    <p>プライバシーに関するお問い合わせ：<span class="contact">yunitop@gmail.com</span></p>
+  </section>
+
+  <footer>© 2026 BlurShot Pro · 100% on-device · No servers · No tracking</footer>
+</div>
+</body>
+</html>

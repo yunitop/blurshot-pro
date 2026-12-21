@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "BlurShot Pro — 自動馬賽克與截圖"
+  },
+  "extDesc": {
+    "message": "在任何網頁自動遮蓋電子郵件、電話、卡號與 API 金鑰，再以精美背景相框擷取並裝飾截圖。"
+  },
+  "actionTitle": {
+    "message": "BlurShot Pro — 自動遮蓋與截圖"
+  },
+  "commandDesc": {
+    "message": "開啟 BlurShot Pro 彈出視窗"
+  }
+}

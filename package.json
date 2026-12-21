@@ -1,0 +1,14 @@
+{
+  "name": "blurshot-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BlurShot Pro — Auto-blur sensitive info & pretty screenshots (Chrome MV3 extension)",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "node tests/e2e/run-ext-tests.mjs",
+    "icons": "python3 scripts/make_icons.py",
+    "gen-key": "node scripts/gen-key.mjs",
+    "build:zip": "node scripts/build-zip.mjs"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

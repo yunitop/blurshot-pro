@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "BlurShot Pro — Tự động làm mờ & Chụp ảnh"
+  },
+  "extDesc": {
+    "message": "Tự động làm mờ email, số điện thoại, số thẻ và API key trên mọi trang, rồi chụp và trang trí ảnh chụp màn hình."
+  },
+  "actionTitle": {
+    "message": "BlurShot Pro — Tự động làm mờ & chụp ảnh"
+  },
+  "commandDesc": {
+    "message": "Mở cửa sổ BlurShot Pro"
+  }
+}
