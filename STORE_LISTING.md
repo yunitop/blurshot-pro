@@ -17,7 +17,7 @@
 | Pricing | Free (optional Pro upgrade via Gumroad license key) |
 | Homepage URL | https://github.com/yunitop/blurshot-pro |
 | Support URL | https://github.com/yunitop/blurshot-pro/issues |
-| Privacy policy URL | https://yunitop.github.io/blurshot-pro/privacy.html *(enable GitHub Pages in repo settings — file is `privacy.html` at repo root)* |
+| Privacy policy URL | https://yunitop.github.io/blurshot-pro/privacy.html (live — GitHub Pages from this repo's `main` branch) |
 | Package | `downloads/blurshot-pro-v1.0.0.zip` (built by `npm run build:zip`) |
 
 ---
@@ -296,7 +296,6 @@ For the 1280×800 store screenshots, the e2e script frames the demo page and the
 - Issue keys per buyer with `node scripts/gen-key.mjs "<buyer email or order id>"`.
 
 ## Release notes (What's new in 1.0.0)
-
 - First release: one-click auto blur (email, phone KR/VN/intl, card, bank account, IP, API key/token, optional money amount), element picker, in-page mini toolbar, capture & decorate editor (6 gradient frames, rounded corners, shadow, mosaic/highlight marks, clipboard copy, PNG download), 5-language UI (EN·KO·VI·ZH-TW·JA), offline Pro license (2× export, watermark removal, custom keywords). 100% local, no network, minimal permissions (activeTab, scripting, storage).
 
 ## Assets checklist

@@ -150,7 +150,7 @@ All UI strings live in `src/lib/i18n.js` (same keys in EN · KO · VI · 繁體�
 
 - [ ] `npm test` and `npm run test:e2e` pass (0 console errors).
 - [ ] `npm run build:zip` → upload `downloads/blurshot-pro-v1.0.0.zip` as a new item (see `STORE_LISTING.md` for copy, permission justifications and data disclosures).
-- [ ] Host `privacy.html` at a public URL (e.g. `https://yunitop.github.io/blurshot-pro/privacy.html` via GitHub Pages) and paste it into the Privacy policy URL field.
+- [x] Privacy policy is hosted at https://yunitop.github.io/blurshot-pro/privacy.html (GitHub Pages, `main` branch root) — paste it into the Privacy policy URL field.
 - [ ] Upload screenshots (1280×800) from `downloads/blurshot-pro-*.png`.
 - [ ] Set the Gumroad product URL in `src/lib/pro.js` (currently a placeholder) and in the listing.
 - [ ] Fill in the reviewer test instructions (include the demo Pro key).
