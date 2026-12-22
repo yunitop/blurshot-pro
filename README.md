@@ -3,11 +3,11 @@
 **BlurShot Pro** finds sensitive information on any web page (emails, phone numbers, card / bank account numbers, IP addresses, API keys & tokens, optionally money amounts and your own keywords) and blurs it in one click — then captures the visible tab and turns it into a share-ready screenshot with a rounded card, drop shadow and one of 6 gradient background frames. Copy it to the clipboard or download a PNG.
 
 - 🔒 **100% on-device** — no servers, no analytics, no remote code. Your page text and screenshots never leave the browser.
-- ⚡ **Manifest V3, minimal permissions** — `activeTab`, `scripting`, `storage`. No host permissions, no content script on every site.
+- ⚡ **Manifest V3, minimal permissions** — `activeTab`, `scripting`, `storage`, plus the single host permission `https://api.gumroad.com/*` used only to verify a Pro license key. No content script on every site.
 - 🧩 **One-click auto blur** — from the popup or the in-page mini toolbar.
 - 🎯 **Pick & blur** — click any element on the page to blur / unblur it; click a blur box to dismiss it. `Esc` to finish.
 - 📸 **Capture & Decorate** — `chrome.tabs.captureVisibleTab` → editor with 6 gradient frames, rounded corners, shadow, padding, manual mosaic / highlight boxes, clipboard copy and PNG download.
-- 💎 **Pro (offline license key)** — 2× high-res export, watermark removed, custom keywords / regex saved.
+- 💎 **Pro (Gumroad license key)** — 2× high-res export, watermark removed, custom keywords / regex saved. <https://goodpicklab.gumroad.com/l/blurshot-pro>
 - 🌍 **5 UI languages** — English · 한국어 · Tiếng Việt · 繁體中文 · 日本語 (auto-detected, switchable in the popup / editor).
 
 Repository: <https://github.com/yunitop/blurshot-pro>
@@ -46,16 +46,15 @@ Repository: <https://github.com/yunitop/blurshot-pro>
 - Free plan exports at 1× with a small “Made with BlurShot Pro” watermark. Pro unlocks **High-res 2×**, removes the watermark, and saves **custom keywords**.
 
 ### Pro license key
-- Format: `BLUR-XXXX-XXXX-CCCC` (validated offline with a checksum — no network call).
-- Popup or editor → **License** → paste a key → **Activate**.
-- Generate keys for buyers with:
+- Format: `XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX` — a Gumroad license key from the live product <https://goodpicklab.gumroad.com/l/blurshot-pro>.
+- Popup or editor → **License** → paste the key → **Activate**. The key is verified online once with Gumroad's license API (`POST https://api.gumroad.com/v2/licenses/verify`, `product_id=RT03CRMaFmyMH1v_VbfHnA==`, `increment_uses_count=false`). Refunded / chargebacked purchases are rejected, and only the verified key and verification time are stored in `chrome.storage.local`.
+- **Offline demo / reviewer key (no network):** `BLUR-ERDF-HC3C-A3CB` — format `BLUR-XXXX-XXXX-CCCC` (checksum). It is accepted for Chrome Web Store reviewers and local testing only; buyers get Gumroad keys. Generate extra demo keys with:
 
   ```bash
-  node scripts/gen-key.mjs "buyer@email-or-order-id"
+  node scripts/gen-key.mjs "reviewer-label"
   ```
 
-- **Reviewer / demo key:** `BLUR-ERDF-HC3C-A3CB` (do not publish this in the store listing; it is for CWS reviewers and local testing).
-- The “Get BlurShot Pro” link points to the Gumroad product page (`src/lib/pro.js` → `PURCHASE_URL`). To verify real Gumroad keys online instead of the offline checksum, add the optional host permission `https://api.gumroad.com/*` and replace `parseKey()` with a call to `https://api.gumroad.com/v2/licenses/verify` (see notes in `src/lib/pro.js`).
+- The “Get BlurShot Pro” link points to the Gumroad product page (`src/lib/pro.js` → `PURCHASE_URL` = `https://goodpicklab.gumroad.com/l/blurshot-pro`).
 
 ## 3. Permissions & privacy
 
@@ -64,9 +63,10 @@ Repository: <https://github.com/yunitop/blurshot-pro>
 | `activeTab` | Temporary access to the current tab **only after you click the extension**. Used to scan page text, draw blur overlays and call `captureVisibleTab`. |
 | `scripting` | Injects the detection engine, i18n helper, content script and CSS into the current tab on demand. |
 | `storage` | Saves settings, UI language, license key (`chrome.storage.local`) and the latest screenshot for the editor (`chrome.storage.session`, session only). |
+| `https://api.gumroad.com/*` (host permission) | Used only when you press **Activate** with a Pro license key: sends that key to Gumroad's license API to confirm the purchase. No page text, screenshot or browsing data is sent. |
 
-- **No host permissions**, no `tabs`, no `downloads`, no `clipboardWrite` — clipboard and file download use standard web APIs from the editor page.
-- **No network requests** in runtime code (enforced by a unit test that scans the sources). License validation is offline.
+- No `tabs`, no `downloads`, no `clipboardWrite` — clipboard and file download use standard web APIs from the editor page. The only host permission is `https://api.gumroad.com/*` (Pro license verification).
+- **No network requests** in runtime code except the Gumroad license verification in `src/lib/pro.js` when you activate a Pro key (enforced by a unit test that scans the sources). Demo keys validate offline.
 - Full policy in 5 languages: [`privacy.html`](privacy.html).
 
 ## 4. Project structure
@@ -84,7 +84,7 @@ blurshot-pro/
 ├── src/lib/
 │   ├── detect.js               regex/NLP-free detection engine (UMD, unit-tested)
 │   ├── i18n.js                 5-language dictionary + apply() (UMD)
-│   ├── pro.js                  offline license key checksum (UMD)
+│   ├── pro.js                  Gumroad license verification + offline demo key checksum (UMD)
 │   ├── frames.js               6 gradient frames + canvas painter
 │   └── editor-core.js          layout / pointer-mapping geometry
 ├── icons/                      icon16/48/128.png (+ 512 preview)
@@ -103,7 +103,7 @@ Requirements: Node 20+, Python 3 (Pillow for icons), Chrome/Chromium for e2e.
 # Unit tests (detection regexes, i18n parity, license keys, frames, editor geometry, manifest)
 npm test
 
-# Build the Chrome Web Store ZIP → ../downloads/blurshot-pro-v1.0.0.zip
+# Build the Chrome Web Store ZIP → ../downloads/blurshot-pro-v<manifest version>.zip
 npm run build:zip
 
 # Regenerate icons
@@ -143,16 +143,16 @@ All UI strings live in `src/lib/i18n.js` (same keys in EN · KO · VI · 繁體�
 - `captureVisibleTab` captures the **visible viewport** only (Chrome API limit).
 - Detection is pattern-based (regex + Luhn + digit-count validation), tuned for Korean, Vietnamese and international formats. Password fields are skipped; text inputs whose value matches a pattern are blurred as a whole field.
 - Picking works on page elements; inside cross-origin iframes the iframe element itself is blurred.
-- The license check is an **offline checksum** (no server, per the “zero server cost” requirement). It is a deterrent, not cryptographic DRM; switch to Gumroad’s `/v2/licenses/verify` for server-side verification when desired.
+- Real purchases are verified with Gumroad’s `POST https://api.gumroad.com/v2/licenses/verify` (`product_id` hard-coded in `src/lib/pro.js`, `increment_uses_count=false`) only at activation time; the result is cached in `chrome.storage.local` (no server of our own, no periodic re-check). The `BLUR-…` offline checksum stays for CWS reviewers and tests. Like any client-side check it is a deterrent, not cryptographic DRM.
 - Editor fonts fall back to the user’s system fonts (Pretendard → system UI → Noto).
 
 ## 8. Chrome Web Store publishing checklist
 
 - [ ] `npm test` and `npm run test:e2e` pass (0 console errors).
-- [ ] `npm run build:zip` → upload `downloads/blurshot-pro-v1.0.0.zip` as a new item (see `STORE_LISTING.md` for copy, permission justifications and data disclosures).
+- [ ] `npm run build:zip` → upload `downloads/blurshot-pro-v1.0.1.zip` as a new item (see `STORE_LISTING.md` for copy, permission justifications and data disclosures).
 - [x] Privacy policy is hosted at https://yunitop.github.io/blurshot-pro/privacy.html (GitHub Pages, `main` branch root) — paste it into the Privacy policy URL field.
 - [ ] Upload screenshots (1280×800) from `downloads/blurshot-pro-*.png`.
-- [ ] Set the Gumroad product URL in `src/lib/pro.js` (currently a placeholder) and in the listing.
+- [x] Gumroad product URL set in `src/lib/pro.js` (`https://goodpicklab.gumroad.com/l/blurshot-pro`, `product_id` `RT03CRMaFmyMH1v_VbfHnA==`).
 - [ ] Fill in the reviewer test instructions (include the demo Pro key).
 
 ## License

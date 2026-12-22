@@ -1,6 +1,6 @@
 {
   "name": "blurshot-pro",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "BlurShot Pro — Auto-blur sensitive info & pretty screenshots (Chrome MV3 extension)",
   "scripts": {

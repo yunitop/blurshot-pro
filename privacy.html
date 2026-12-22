@@ -37,7 +37,7 @@
     <img src="icons/icon128.png" alt="BlurShot Pro">
     <div>
       <h1>BlurShot Pro — Privacy Policy</h1>
-      <div class="updated">Effective date: 2026-12-21 · Version 1.0.0</div>
+      <div class="updated">Effective date: 2026-12-22 · Version 1.0.1</div>
     </div>
   </header>
 
@@ -72,7 +72,7 @@
       <tr><th>Item</th><th>Where</th><th>Purpose</th></tr>
       <tr><td>Detection settings, blur style, custom keywords</td><td><code>chrome.storage.local</code></td><td>Remember your preferences</td></tr>
       <tr><td>UI language</td><td><code>chrome.storage.local</code></td><td>Remember your language</td></tr>
-      <tr><td>License key (if you activate Pro)</td><td><code>chrome.storage.local</code></td><td>Unlock Pro features offline</td></tr>
+      <tr><td>License key (if you activate Pro)</td><td><code>chrome.storage.local</code></td><td>Verify the purchase with Gumroad and unlock Pro</td></tr>
       <tr><td>Latest screenshot for the editor</td><td><code>chrome.storage.session</code></td><td>Show the capture in the editor (session only)</td></tr>
     </table>
     <p>You can delete all of this at any time by removing the extension or clearing its data in Chrome.</p>
@@ -83,10 +83,10 @@
       <li><code>scripting</code> — injects the blur detection script and styles into the current tab when you press “Auto Blur” or “Pick elements”.</li>
       <li><code>storage</code> — saves your settings, language, license key, and the temporary capture.</li>
     </ul>
-    <p>No host permissions are requested. The extension does not read pages you have not activated it on, does not track your browsing history, and does not inject scripts into every website.</p>
+    <p>The only host permission is <code>https://api.gumroad.com/*</code>, used solely to verify a Pro license key with Gumroad when you press Activate. The extension does not read pages you have not activated it on, does not track your browsing history, and does not inject scripts into every website.</p>
 
     <h3>5. Network connections</h3>
-    <p>The extension itself makes <strong>no network requests</strong>. License keys are validated offline with a checksum. If you click “Get BlurShot Pro”, your browser opens the Gumroad product page (an external website governed by Gumroad’s own privacy policy).</p>
+    <p>The extension makes no network requests during normal use. When you activate Pro, the license key you enter is sent once to Gumroad’s license API (<code>https://api.gumroad.com/v2/licenses/verify</code>) only to confirm the purchase — no page text, screenshot or browsing data is sent. Offline demo keys (<code>BLUR-…</code>) are validated by checksum without a network call. If you click “Get BlurShot Pro”, your browser opens the Gumroad product page (an external website governed by Gumroad’s own privacy policy).</p>
 
     <h3>6. Children’s privacy</h3>
     <p>The extension does not knowingly collect any data from anyone, including children.</p>
@@ -117,7 +117,7 @@
       <tr><th>항목</th><th>위치</th><th>목적</th></tr>
       <tr><td>감지 설정, 가리기 스타일, 커스텀 키워드</td><td><code>chrome.storage.local</code></td><td>설정 유지</td></tr>
       <tr><td>UI 언어</td><td><code>chrome.storage.local</code></td><td>언어 유지</td></tr>
-      <tr><td>라이선스 키(Pro 활성화 시)</td><td><code>chrome.storage.local</code></td><td>오프라인 Pro 활성화</td></tr>
+      <tr><td>라이선스 키(Pro 활성화 시)</td><td><code>chrome.storage.local</code></td><td>Gumroad 구매 확인 후 Pro 활성화</td></tr>
       <tr><td>에디터용 최근 캡처</td><td><code>chrome.storage.session</code></td><td>에디터에 표시(세션 한정)</td></tr>
     </table>
     <p>확장프로그램을 삭제하거나 Chrome의 확장 데이터를 지우면 위 정보가 모두 삭제됩니다.</p>
@@ -128,10 +128,10 @@
       <li><code>scripting</code> — “자동 가리기” 또는 “요소 클릭해서 가리기”를 눌렀을 때 현재 탭에 감지 스크립트와 스타일을 주입합니다.</li>
       <li><code>storage</code> — 설정, 언어, 라이선스 키, 임시 캡처를 저장합니다.</li>
     </ul>
-    <p>호스트 권한은 요청하지 않습니다. 확장프로그램을 실행하지 않은 페이지를 읽지 않고, 방문 기록을 추적하지 않으며, 모든 웹사이트에 스크립트를 주입하지 않습니다.</p>
+    <p>호스트 권한은 <code>https://api.gumroad.com/*</code> 하나뿐이며, Pro 라이선스 키를 활성화할 때 Gumroad로 구매 확인을 할 때만 사용합니다. 확장프로그램을 실행하지 않은 페이지를 읽지 않고, 방문 기록을 추적하지 않으며, 모든 웹사이트에 스크립트를 주입하지 않습니다.</p>
 
     <h3>5. 네트워크 연결</h3>
-    <p>확장프로그램 자체는 <strong>어떤 네트워크 요청도 보내지 않습니다</strong>. 라이선스 키는 체크섬으로 오프라인 검증합니다. “BlurShot Pro 구매하기”를 누르면 외부 웹사이트인 Gumroad 상품 페이지가 열리며, 해당 사이트에는 Gumroad의 개인정보 방침이 적용됩니다.</p>
+    <p>확장프로그램은 평소 어떤 네트워크 요청도 보내지 않습니다. Pro를 활성화할 때 입력한 라이선스 키만 구매 확인을 위해 Gumroad 라이선스 API(<code>https://api.gumroad.com/v2/licenses/verify</code>)로 한 번 전송되며, 페이지 텍스트·스크린샷·방문 기록은 전송되지 않습니다. 오프라인 데모 키(<code>BLUR-…</code>)는 네트워크 없이 체크섬으로 검증됩니다. “BlurShot Pro 구매하기”를 누르면 외부 웹사이트인 Gumroad 상품 페이지가 열리며, 해당 사이트에는 Gumroad의 개인정보 방침이 적용됩니다.</p>
 
     <h3>6. 아동의 개인정보</h3>
     <p>확장프로그램은 아동을 포함한 누구의 정보도 수집하지 않습니다.</p>
@@ -162,7 +162,7 @@
       <tr><th>Mục</th><th>Nơi lưu</th><th>Mục đích</th></tr>
       <tr><td>Cài đặt phát hiện, kiểu làm mờ, từ khóa tùy chỉnh</td><td><code>chrome.storage.local</code></td><td>Ghi nhớ tùy chọn</td></tr>
       <tr><td>Ngôn ngữ giao diện</td><td><code>chrome.storage.local</code></td><td>Ghi nhớ ngôn ngữ</td></tr>
-      <tr><td>Mã bản quyền (nếu kích hoạt Pro)</td><td><code>chrome.storage.local</code></td><td>Mở khóa Pro ngoại tuyến</td></tr>
+      <tr><td>Mã bản quyền (nếu kích hoạt Pro)</td><td><code>chrome.storage.local</code></td><td>Xác thực giao dịch với Gumroad và mở khóa Pro</td></tr>
       <tr><td>Ảnh chụp gần nhất cho trình chỉnh sửa</td><td><code>chrome.storage.session</code></td><td>Hiển thị trong trình chỉnh sửa (chỉ phiên)</td></tr>
     </table>
     <p>Bạn có thể xóa tất cả bằng cách gỡ tiện ích hoặc xóa dữ liệu của tiện ích trong Chrome.</p>
@@ -173,10 +173,10 @@
       <li><code>scripting</code> — chèn script phát hiện và CSS vào tab hiện tại khi bạn bấm “Tự động làm mờ” hoặc “Chọn phần tử”.</li>
       <li><code>storage</code> — lưu cài đặt, ngôn ngữ, mã bản quyền và ảnh chụp tạm.</li>
     </ul>
-    <p>Tiện ích không yêu cầu quyền truy cập trang web (host permissions). Không đọc những trang bạn chưa kích hoạt, không theo dõi lịch sử duyệt web và không chèn script vào mọi trang web.</p>
+    <p>Tiện ích chỉ có một quyền truy cập trang web (host permission) là <code>https://api.gumroad.com/*</code>, dùng duy nhất để xác thực mã bản quyền Pro với Gumroad khi bạn bấm Kích hoạt. Tiện ích không đọc những trang bạn chưa kích hoạt, không theo dõi lịch sử duyệt web và không chèn script vào mọi trang web.</p>
 
     <h3>5. Kết nối mạng</h3>
-    <p>Tiện ích <strong>không thực hiện bất kỳ yêu cầu mạng nào</strong>. Mã bản quyền được kiểm tra ngoại tuyến bằng checksum. Khi bạn bấm “Mua BlurShot Pro”, trình duyệt mở trang sản phẩm Gumroad (trang web bên ngoài, áp dụng chính sách riêng của Gumroad).</p>
+    <p>Khi sử dụng bình thường, tiện ích không thực hiện bất kỳ yêu cầu mạng nào. Khi bạn kích hoạt Pro, mã bản quyền bạn nhập được gửi một lần đến API bản quyền của Gumroad (<code>https://api.gumroad.com/v2/licenses/verify</code>) chỉ để xác nhận giao dịch — không gửi văn bản trang, ảnh chụp hay dữ liệu duyệt web. Mã demo ngoại tuyến (<code>BLUR-…</code>) được kiểm tra bằng checksum mà không cần mạng. Khi bạn bấm “Mua BlurShot Pro”, trình duyệt mở trang sản phẩm Gumroad (trang web bên ngoài, áp dụng chính sách riêng của Gumroad).</p>
 
     <h3>6. Quyền riêng tư của trẻ em</h3>
     <p>Tiện ích không thu thập dữ liệu của bất kỳ ai, kể cả trẻ em.</p>
@@ -207,7 +207,7 @@
       <tr><th>項目</th><th>位置</th><th>用途</th></tr>
       <tr><td>偵測設定、遮蓋樣式、自訂關鍵字</td><td><code>chrome.storage.local</code></td><td>記住你的偏好</td></tr>
       <tr><td>介面語言</td><td><code>chrome.storage.local</code></td><td>記住語言設定</td></tr>
-      <tr><td>授權碼（啟用 Pro 時）</td><td><code>chrome.storage.local</code></td><td>離線解鎖 Pro</td></tr>
+      <tr><td>授權碼（啟用 Pro 時）</td><td><code>chrome.storage.local</code></td><td>向 Gumroad 驗證購買並解鎖 Pro</td></tr>
       <tr><td>編輯器用的最新截圖</td><td><code>chrome.storage.session</code></td><td>在編輯器顯示（僅工作階段）</td></tr>
     </table>
     <p>你可以隨時移除本擴充功能或清除其資料來刪除上述所有內容。</p>
@@ -218,10 +218,10 @@
       <li><code>scripting</code> — 當你按下「自動遮蓋」或「點選元素遮蓋」時，將偵測程式與樣式注入目前分頁。</li>
       <li><code>storage</code> — 儲存設定、語言、授權碼與暫存截圖。</li>
     </ul>
-    <p>本擴充功能不會要求主機權限，不會讀取你未啟用的頁面、不會追蹤瀏覽紀錄，也不會對所有網站注入程式。</p>
+    <p>本擴充功能只有一項主機權限 <code>https://api.gumroad.com/*</code>，僅用於在你按下啟用時向 Gumroad 驗證 Pro 授權碼。不會讀取你未啟用的頁面、不會追蹤瀏覽紀錄，也不會對所有網站注入程式。</p>
 
     <h3>5. 網路連線</h3>
-    <p>本擴充功能本身<strong>不會發出任何網路請求</strong>。授權碼以雜湊檢查碼離線驗證。當你點擊「購買 BlurShot Pro」時，瀏覽器會開啟 Gumroad 商品頁（外部網站，依 Gumroad 自身的隱私政策處理）。</p>
+    <p>一般使用時，本擴充功能不會發出任何網路請求。啟用 Pro 時，你輸入的授權碼只會傳送一次到 Gumroad 授權 API（<code>https://api.gumroad.com/v2/licenses/verify</code>）以確認購買——不會傳送頁面文字、截圖或瀏覽紀錄。離線示範授權碼（<code>BLUR-…</code>）以雜湊檢查碼離線驗證，不需連網。當你點擊「購買 BlurShot Pro」時，瀏覽器會開啟 Gumroad 商品頁（外部網站，依 Gumroad 自身的隱私政策處理）。</p>
 
     <h3>6. 兒童隱私</h3>
     <p>本擴充功能不會收集任何人的資料，包括兒童。</p>
@@ -252,7 +252,7 @@
       <tr><th>項目</th><th>保存場所</th><th>目的</th></tr>
       <tr><td>検出設定・ぼかしスタイル・カスタムキーワード</td><td><code>chrome.storage.local</code></td><td>設定の保持</td></tr>
       <tr><td>UI の言語</td><td><code>chrome.storage.local</code></td><td>言語設定の保持</td></tr>
-      <tr><td>ライセンスキー（Pro 有効化時）</td><td><code>chrome.storage.local</code></td><td>オフラインで Pro を有効化</td></tr>
+      <tr><td>ライセンスキー（Pro 有効化時）</td><td><code>chrome.storage.local</code></td><td>Gumroad で購入を確認して Pro を有効化</td></tr>
       <tr><td>エディター用の最新キャプチャ</td><td><code>chrome.storage.session</code></td><td>エディターに表示（セッション限り）</td></tr>
     </table>
     <p>拡張機能を削除するか Chrome で拡張機能のデータを消去すると、これらはすべて削除されます。</p>
@@ -263,10 +263,10 @@
       <li><code>scripting</code> — 「自動ぼかし」または「要素をクリックしてぼかす」を押したときに、検出スクリプトとスタイルを現在のタブへ注入します。</li>
       <li><code>storage</code> — 設定、言語、ライセンスキー、一時キャプチャを保存します。</li>
     </ul>
-    <p>ホスト権限は要求しません。有効化していないページを読み取らず、閲覧履歴を追跡せず、すべてのサイトにスクリプトを注入することもありません。</p>
+    <p>ホスト権限は <code>https://api.gumroad.com/*</code> のみで、Pro ライセンスキーを有効化するときに Gumroad で購入を確認するためだけに使用します。有効化していないページを読み取らず、閲覧履歴を追跡せず、すべてのサイトにスクリプトを注入することもありません。</p>
 
     <h3>5. ネットワーク接続</h3>
-    <p>本拡張機能自体は<strong>ネットワークリクエストを一切送信しません</strong>。ライセンスキーはチェックサムでオフライン検証します。「BlurShot Pro を購入」をクリックすると、外部サイトである Gumroad の商品ページが開きます（Gumroad 独自のプライバシーポリシーが適用されます）。</p>
+    <p>通常の利用中、本拡張機能はネットワークリクエストを送信しません。Pro を有効化するとき、入力したライセンスキーのみが購入確認のため Gumroad のライセンス API（<code>https://api.gumroad.com/v2/licenses/verify</code>）へ一度だけ送信され、ページのテキスト・スクリーンショット・閲覧履歴は送信されません。オフラインのデモキー（<code>BLUR-…</code>）は通信なしでチェックサム検証されます。「BlurShot Pro を購入」をクリックすると、外部サイトである Gumroad の商品ページが開きます（Gumroad 独自のプライバシーポリシーが適用されます）。</p>
 
     <h3>6. 子どものプライバシー</h3>
     <p>本拡張機能は、子どもを含め誰のデータも収集しません。</p>

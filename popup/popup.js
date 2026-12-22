@@ -336,18 +336,30 @@
   }
 
   function activateLicense() {
-    var parsed = P.parseKey(el.licenseInput.value);
-    if (!parsed) {
-      showToast('popLicenseInvalid');
-      return;
-    }
-    state.license = { key: parsed.key, activatedAt: Date.now() };
-    state.pro = true;
-    el.licenseInput.value = '';
-    chrome.storage.local.set({ license: state.license });
-    showToast('popLicenseOk');
-    render();
-    syncTabFromStorage();
+    var btn = el.licenseBtn;
+    if (btn) btn.disabled = true;
+    showToast('popLicenseChecking');
+    return P.verifyLicense(el.licenseInput.value).then(function (res) {
+      if (btn) btn.disabled = false;
+      if (!res || !res.ok) {
+        var toastKey = res && res.error === 'network' ? 'popLicenseNetwork'
+          : (res && res.error === 'refunded' ? 'popLicenseRefunded' : 'popLicenseInvalid');
+        showToast(toastKey);
+        return;
+      }
+      state.license = {
+        key: res.key,
+        source: res.mode,
+        activatedAt: Date.now(),
+        verifiedAt: res.verifiedAt || new Date().toISOString()
+      };
+      state.pro = true;
+      el.licenseInput.value = '';
+      chrome.storage.local.set({ license: state.license });
+      showToast('popLicenseOk');
+      render();
+      syncTabFromStorage();
+    });
   }
 
   function removeLicense() {
@@ -468,7 +480,7 @@
     togglePick: onPick,
     capture: onCapture,
     addCustomKeyword: function (kw) { el.customInput.value = kw; addCustomKeyword(); },
-    activateLicense: function (k) { el.licenseInput.value = k; activateLicense(); },
+    activateLicense: function (k) { el.licenseInput.value = k; return activateLicense(); },
     removeLicense: removeLicense,
     applyLanguage: function (code) {
       state.lang = I.normalizeLang(code);

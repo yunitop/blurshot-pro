@@ -478,20 +478,32 @@
   }
 
   function activateLicense() {
-    var parsed = P.parseKey(el.edLicenseInput.value);
-    if (!parsed) {
-      showToast('popLicenseInvalid');
-      return;
-    }
-    state.license = { key: parsed.key, activatedAt: Date.now() };
-    state.pro = true;
-    state.highRes = true;
-    el.edLicenseInput.value = '';
-    chrome.storage.local.set({ license: state.license });
-    broadcastSync();
-    showToast('popLicenseOk');
-    renderProState();
-    renderPreview();
+    var btn = el.edLicenseBtn;
+    if (btn) btn.disabled = true;
+    showToast('popLicenseChecking');
+    return P.verifyLicense(el.edLicenseInput.value).then(function (res) {
+      if (btn) btn.disabled = false;
+      if (!res || !res.ok) {
+        var toastKey = res && res.error === 'network' ? 'popLicenseNetwork'
+          : (res && res.error === 'refunded' ? 'popLicenseRefunded' : 'popLicenseInvalid');
+        showToast(toastKey);
+        return;
+      }
+      state.license = {
+        key: res.key,
+        source: res.mode,
+        activatedAt: Date.now(),
+        verifiedAt: res.verifiedAt || new Date().toISOString()
+      };
+      state.pro = true;
+      state.highRes = true;
+      el.edLicenseInput.value = '';
+      chrome.storage.local.set({ license: state.license });
+      broadcastSync();
+      showToast('popLicenseOk');
+      renderProState();
+      renderPreview();
+    });
   }
 
   function removeLicense() {

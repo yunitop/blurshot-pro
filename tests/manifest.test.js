@@ -11,7 +11,8 @@ const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'u
 test('Manifest V3 with minimal permissions only', () => {
   assert.equal(manifest.manifest_version, 3);
   assert.deepEqual([...manifest.permissions].sort(), ['activeTab', 'scripting', 'storage']);
-  assert.equal(manifest.host_permissions, undefined);
+  // The only host permission is Gumroad's license API, used solely to verify a Pro key.
+  assert.deepEqual(manifest.host_permissions, ['https://api.gumroad.com/*']);
   assert.equal(manifest.optional_host_permissions, undefined);
   assert.equal(manifest.content_scripts, undefined);
   assert.ok(manifest.background && manifest.background.service_worker);
@@ -69,7 +70,7 @@ test('No inline scripts in extension HTML pages (MV3 CSP)', () => {
   }
 });
 
-test('No remote code or network calls in runtime sources', () => {
+test('No remote code or eval in runtime sources', () => {
   const runtimeFiles = [
     'background/service-worker.js', 'content/content.js',
     'popup/popup.js', 'editor/editor.js',
@@ -77,10 +78,32 @@ test('No remote code or network calls in runtime sources', () => {
   ];
   for (const f of runtimeFiles) {
     const code = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    assert.ok(!/\bWebSocket\b/.test(code), 'WebSocket used in ' + f);
+    assert.ok(!/\beval\s*\(/.test(code), 'eval used in ' + f);
+    assert.ok(!/new Function\s*\(/.test(code), 'new Function used in ' + f);
+  }
+});
+
+test('Network calls happen only in src/lib/pro.js and only to the Gumroad license API', () => {
+  const noNetworkFiles = [
+    'background/service-worker.js', 'content/content.js',
+    'popup/popup.js', 'editor/editor.js',
+    'src/lib/detect.js', 'src/lib/i18n.js', 'src/lib/frames.js', 'src/lib/editor-core.js'
+  ];
+  for (const f of noNetworkFiles) {
+    const code = fs.readFileSync(path.join(ROOT, f), 'utf8');
     assert.ok(!/\bfetch\s*\(/.test(code), 'fetch() used in ' + f);
     assert.ok(!/XMLHttpRequest/.test(code), 'XHR used in ' + f);
-    assert.ok(!/WebSocket/.test(code), 'WebSocket used in ' + f);
-    assert.ok(!/eval\s*\(/.test(code), 'eval used in ' + f);
-    assert.ok(!/new Function\s*\(/.test(code), 'new Function used in ' + f);
+  }
+  const pro = fs.readFileSync(path.join(ROOT, 'src/lib/pro.js'), 'utf8');
+  assert.ok(!/XMLHttpRequest/.test(pro), 'XHR used in pro.js');
+  const urls = [...pro.matchAll(/https?:\/\/[^\s'"]+/g)].map((m) => m[0]);
+  assert.ok(urls.includes('https://api.gumroad.com/v2/licenses/verify'), 'Gumroad verify endpoint missing');
+  assert.ok(urls.includes('https://goodpicklab.gumroad.com/l/blurshot-pro'), 'purchase URL missing');
+  for (const u of urls) {
+    assert.ok(
+      u.startsWith('https://api.gumroad.com/') || u.startsWith('https://goodpicklab.gumroad.com/'),
+      'unexpected URL in pro.js: ' + u
+    );
   }
 });

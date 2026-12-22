@@ -1,4 +1,4 @@
-# Chrome Web Store — Submission Package (BlurShot Pro v1.0.0)
+# Chrome Web Store — Submission Package (BlurShot Pro v1.0.1)
 
 ## Item basics
 
@@ -12,13 +12,13 @@
 | Category | Productivity |
 | Secondary category | Tools (if offered) |
 | Languages | English, 한국어, Tiếng Việt, 中文（繁體）, 日本語 |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Manifest | V3, minimum Chrome 114 |
 | Pricing | Free (optional Pro upgrade via Gumroad license key) |
 | Homepage URL | https://github.com/yunitop/blurshot-pro |
 | Support URL | https://github.com/yunitop/blurshot-pro/issues |
 | Privacy policy URL | https://yunitop.github.io/blurshot-pro/privacy.html (live — GitHub Pages from this repo's `main` branch) |
-| Package | `downloads/blurshot-pro-v1.0.0.zip` (built by `npm run build:zip`) |
+| Package | `downloads/blurshot-pro-v1.0.1.zip` (built by `npm run build:zip`) |
 
 ---
 
@@ -63,12 +63,12 @@ Whether you're sending a client update, filing a bug report, posting to social m
 - High-resolution **2×** export
 - **Watermark removed**
 - **Custom keywords / regex** saved for your pages
-- Enter a license key in the popup or editor (offline validation, no account needed)
+- Enter your Gumroad license key in the popup or editor (verified once with Gumroad's license API; no account needed)
 
 **🌍 5 languages** — English, 한국어, Tiếng Việt, 繁體中文, 日本語
 
 **🔐 Your privacy**
-- No host permissions — BlurShot Pro only sees the tab you activate it on
+- Only one host permission (api.gumroad.com, to verify a Pro license key) — BlurShot Pro only sees the tab you activate it on
 - No data collection, no analytics, no advertising, no remote code
 - Screenshots and page text never leave your browser
 
@@ -103,12 +103,12 @@ Perfect for marketers, developers, freelancers, creators and anyone who shares s
 - 고해상도 **2배** 저장
 - **워터마크 제거**
 - **커스텀 키워드/정규식** 저장
-- 팝업이나 에디터에서 라이선스 키 입력 (오프라인 검증, 계정 불필요)
+- 팝업이나 에디터에서 Gumroad 라이선스 키 입력 (Gumroad 라이선스 API로 1회 확인, 계정 불필요)
 
 **🌍 5개 언어** — English, 한국어, Tiếng Việt, 繁體中文, 日本語
 
 **🔐 개인정보 보호**
-- 호스트 권한 없음 — 직접 실행한 탭만 확인
+- 호스트 권한은 api.gumroad.com 하나(Pro 라이선스 키 확인용)뿐 — 직접 실행한 탭만 확인
 - 데이터 수집·분석·광고·원격 코드 없음
 - 스크린샷과 페이지 텍스트는 브라우저 밖으로 나가지 않음
 
@@ -143,12 +143,12 @@ Dù bạn đang gửi báo cáo cho khách hàng, báo lỗi, đăng mạng xã 
 - Xuất độ phân giải cao **2×**
 - **Bỏ watermark**
 - Lưu **từ khóa / regex tùy chỉnh**
-- Nhập mã bản quyền trong popup hoặc trình chỉnh sửa (xác thực ngoại tuyến, không cần tài khoản)
+- Nhập mã bản quyền Gumroad trong popup hoặc trình chỉnh sửa (xác thực một lần với API bản quyền của Gumroad, không cần tài khoản)
 
 **🌍 5 ngôn ngữ** — English, 한국어, Tiếng Việt, 繁體中文, 日本語
 
 **🔐 Quyền riêng tư**
-- Không có quyền truy cập trang web — chỉ xem tab bạn kích hoạt
+- Chỉ một quyền truy cập (api.gumroad.com) để xác thực mã bản quyền Pro — chỉ xem tab bạn kích hoạt
 - Không thu thập dữ liệu, không phân tích, không quảng cáo, không mã từ xa
 - Ảnh chụp và văn bản trang không bao giờ rời khỏi trình duyệt
 
@@ -183,12 +183,12 @@ Dành cho nhà tiếp thị, lập trình viên, freelancer, nhà sáng tạo v�
 - **2×** 高解析度匯出
 - **移除浮水印**
 - 儲存 **自訂關鍵字 / 正規表示式**
-- 在彈出視窗或編輯器輸入授權碼（離線驗證，不需帳號）
+- 在彈出視窗或編輯器輸入 Gumroad 授權碼（透過 Gumroad 授權 API 驗證一次，不需帳號）
 
 **🌍 5 種語言** — English, 한국어, Tiếng Việt, 繁體中文, 日本語
 
 **🔐 隱私保護**
-- 不要求主機權限 — 只會看到你啟用的分頁
+- 僅有 api.gumroad.com 一項主機權限（用於驗證 Pro 授權碼）— 只會看到你啟用的分頁
 - 不收集資料、無分析、無廣告、無遠端程式碼
 - 截圖與頁面文字絕不會離開你的瀏覽器
 
@@ -223,12 +223,12 @@ Dành cho nhà tiếp thị, lập trình viên, freelancer, nhà sáng tạo v�
 - **2×** 高解像度書き出し
 - **透かしを削除**
 - **カスタムキーワード / 正規表現** を保存
-- ポップアップまたはエディターでライセンスキーを入力（オフライン検証、アカウント不要）
+- ポップアップまたはエディターで Gumroad のライセンスキーを入力（Gumroad のライセンス API で 1 回確認、アカウント不要）
 
 **🌍 5 言語** — English, 한국어, Tiếng Việt, 繁體中文, 日本語
 
 **🔐 プライバシー**
-- ホスト権限なし — 有効化したタブだけを読み取り
+- ホスト権限は api.gumroad.com のみ（Pro ライセンスキーの確認用）— 有効化したタブだけを読み取り
 - データ収集・分析・広告・リモートコードなし
 - スクリーンショットとページのテキストはブラウザの外に出ません
 
@@ -247,9 +247,10 @@ Dành cho nhà tiếp thị, lập trình viên, freelancer, nhà sáng tạo v�
 | `activeTab` | The extension needs temporary access to the page the user is viewing, **only after the user clicks the extension icon or its keyboard shortcut**. The access is used to (1) scan the page text for sensitive patterns and draw blur overlays, (2) let the user click elements to blur them, and (3) call `chrome.tabs.captureVisibleTab` to capture the visible tab for the editor. No host permissions are requested and no content scripts are registered globally. |
 | `scripting` | Used on demand to inject the local detection script, i18n helper, content script and CSS into the active tab when the user presses “Auto Blur” or “Pick & blur elements”. All files are bundled in the package; no remote code is loaded. |
 | `storage` | Used to remember the user's detection settings, blur style, custom keywords, UI language and (if activated) license key in `chrome.storage.local`, and to pass the latest screenshot to the editor tab in `chrome.storage.session` (session-only, cleared when the browser closes). |
+| `https://api.gumroad.com/*` (host permission) | Used only when the user pastes a Pro license key and presses **Activate**: the key is sent to Gumroad's license API (`POST https://api.gumroad.com/v2/licenses/verify`) to confirm the purchase. No page text, screenshot, browsing history or other data is sent. |
 
-**Host permissions:** none.
-**Remote code:** No — the extension does not execute any remotely hosted code, does not use `eval`, and makes no network requests.
+**Host permissions:** `https://api.gumroad.com/*` only (Pro license key verification).
+**Remote code:** No — the extension does not execute any remotely hosted code and does not use `eval`. The only network request is the Gumroad license verification above, made when the user activates a Pro key.
 
 ## Data usage disclosures (CWS “Privacy” tab)
 
@@ -263,6 +264,7 @@ Dành cho nhà tiếp thị, lập trình viên, freelancer, nhà sáng tạo v�
 - Web history — No
 - User activity — No
 - Website content — **Not collected or transmitted.** Page text and input values are processed locally in memory to draw blur overlays; nothing is stored or sent. The latest screenshot is stored temporarily in `chrome.storage.session` (session only) so the editor tab can display it.
+- Pro license key — **Transmitted only to Gumroad** (`api.gumroad.com/v2/licenses/verify`) when the user presses **Activate**, solely to confirm the purchase. The verified key and verification time are stored locally in `chrome.storage.local`. No other data is sent.
 - Certifications: does not sell or transfer user data to third parties; does not use or transfer data for purposes unrelated to the single purpose; does not use or transfer data to determine creditworthiness or for lending purposes.
 
 ## Store graphics & screenshots
@@ -286,14 +288,17 @@ For the 1280×800 store screenshots, the e2e script frames the demo page and the
 4. Press **Capture & Decorate** → the editor opens with the blurred screenshot. Try the 6 frames, Mosaic/Highlight tools, **Copy image** / **Download PNG**.
 5. To test Pro: in the popup (or editor) → License → paste the key below → **Activate**. Then check **High-res 2×** and export (watermark disappears).
    - Demo Pro key: `BLUR-ERDF-HC3C-A3CB`
-6. No login, no payment, no network access is required for any feature.
+6. No login or payment is required for any feature. Real Gumroad keys are verified online with `api.gumroad.com` when activated; the demo key below is validated offline, so the whole Pro flow can be tested without any network access.
 
 ## Pricing / monetization
 
 - Free: auto blur, element picker, capture, 6 frames, mosaic/highlight, clipboard/PNG export at 1× with watermark.
 - Pro (one-time license via Gumroad): 2× high-res export, watermark removal, custom keywords/regex.
-- Gumroad product URL placeholder: `https://yunitop.gumroad.com/l/blurshot-pro` (in `src/lib/pro.js` → `PURCHASE_URL`).
-- Issue keys per buyer with `node scripts/gen-key.mjs "<buyer email or order id>"`.
+- Gumroad product: `https://goodpicklab.gumroad.com/l/blurshot-pro` (`src/lib/pro.js` → `PURCHASE_URL`, `product_id` `RT03CRMaFmyMH1v_VbfHnA==`). Buyers receive a Gumroad license key by email after purchase; it is verified with `https://api.gumroad.com/v2/licenses/verify`.
+- Offline demo / reviewer keys (not sold) can be generated with `node scripts/gen-key.mjs "<label>"`.
+
+## Release notes (What's new in 1.0.1)
+- Pro license keys from the live Gumroad product (`https://goodpicklab.gumroad.com/l/blurshot-pro`) are verified online with Gumroad's license API; offline demo keys (`BLUR-…`) still work for reviewers and tests. Added the single host permission `https://api.gumroad.com/*` for license verification, and the purchase link now points to the Goodpick Lab Gumroad store.
 
 ## Release notes (What's new in 1.0.0)
 - First release: one-click auto blur (email, phone KR/VN/intl, card, bank account, IP, API key/token, optional money amount), element picker, in-page mini toolbar, capture & decorate editor (6 gradient frames, rounded corners, shadow, mosaic/highlight marks, clipboard copy, PNG download), 5-language UI (EN·KO·VI·ZH-TW·JA), offline Pro license (2× export, watermark removal, custom keywords). 100% local, no network, minimal permissions (activeTab, scripting, storage).
@@ -303,6 +308,6 @@ For the 1280×800 store screenshots, the e2e script frames the demo page and the
 - [x] `icons/icon16.png`, `icons/icon48.png`, `icons/icon128.png` (and `icons/icon512-preview.png`)
 - [x] `privacy.html` (5 languages)
 - [x] `STORE_LISTING.md` (this file)
-- [x] `downloads/blurshot-pro-v1.0.0.zip`
+- [x] `downloads/blurshot-pro-v1.0.1.zip`
 - [x] `downloads/blurshot-pro-1-auto-blur.png`, `downloads/blurshot-pro-2-editor.png`, `downloads/blurshot-pro-3-popup.png`
 - [ ] Optional promo tiles (440×280, 920×680, 1400×560) — can be generated from the screenshots with the icon/brand colors if desired.
